@@ -98,10 +98,8 @@ I additionally tracked parameter volatility (20-day rolling standard deviations)
 ![Rolling Volatility](images/fig_22.png)
 ![Rolling Parameter Correlations](images/fig_23.png)
 
-*Interactive Data:* I also generated HTML-embedded dashboards located in `reports/interactive_curve_animation.html` and `reports/interactive_parameter_paths.html` containing animated visual representations of these models.
 
 ## 8. Conclusions
 - **Fit Quality Summary:** As expected mathematically, the 6-parameter **NSS Flexible model routinely achieves the lowest daily SSE** against raw market prices because it has more degrees of freedom. The 4-parameter NS model has the highest residual error.
 - **Parameter Stability Limit:** However, dropping the constraints on $\tau_1$ and $\tau_2$ in the Flexible model severely increases parameter instability. The algorithm often jumps between vastly different local minima from day to day with highly shifting $\beta$'s that map to the same surface interpolation. 
 - **The Ideal Compromise:** The **NSS Fixed** model represents an excellent middle ground. By firmly pinning $\tau_1, \tau_2$, the model prevents the optimizer from meandering into spurious local minima. It significantly mitigates the instability issues of the flexible model while vastly outperforming the original NS model in fitting curve irregularities.
-- For most standard risk management systems tracking curve-deltas, the relatively static behavior of NSS Fixed makes it far superior to NSS Flexible because daily parameter shifts truly measure macro-economic moves rather than optimizer noise.
